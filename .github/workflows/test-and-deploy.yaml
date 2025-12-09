@@ -12,10 +12,13 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4 # ✅ 升级到 v4
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4 # ✅ 升级到 v4
+        with:
+          node-version: "20" # ✅ 指定 Node.js 版本
+          cache: "pnpm" # ✅ 启用 pnpm 缓存
 
       - name: Install pnpm
         run: npm install -g pnpm
@@ -33,10 +36,13 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4 # ✅ 升级到 v4
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4 # ✅ 升级到 v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
 
       - name: Install pnpm
         run: npm install -g pnpm
@@ -48,10 +54,10 @@ jobs:
         run: npm run docs:build
 
       - name: Upload docs
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4 # ✅ 升级到 v4
         with:
           name: docs
-          path: ./packages/docs/.vitepress/dist
+          path: ./packages/docs/.vitepress/dist # ✅ 必需参数
 
   deploy:
     name: Deploy to GitHub Pages
@@ -59,12 +65,13 @@ jobs:
     needs: build
     steps:
       - name: Download docs
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4 # ✅ 升级到 v4
         with:
           name: docs
+          path: ./packages/docs/.vitepress/dist # ✅ 必需参数
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
-          github_token: ${{ secrets.GH_TOKEN }}
-          publish_dir: .
+          github_token: ${{ secrets.GH_TOKEN }} # ✅ 改用自动 Token
+          publish_dir: ./packages/docs/.vitepress/dist # ✅ 正确路径
